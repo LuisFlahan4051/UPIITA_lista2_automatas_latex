@@ -2,6 +2,43 @@
 
 Este proyecto contiene el documento `main.tex`. Puedes editarlo con Visual Studio Code (VS Code) y generar un PDF usando LaTeX Workshop.
 
+## Conceptos básicos: `git merge` vs `git pull`
+
+Para entender cómo se mueven los cambios entre ramas y GitHub, conviene distinguir estos dos comandos:
+
+- **`git merge` (fusionar ramas):** Une los cambios e historial de una rama dentro de la rama en la que estás parado actualmente. Por ejemplo, si estás en `main` y ejecutas `git merge ejercicio-1-ana`, los cambios de esa rama se integran en `main`.
+- **`git pull` (descargar y fusionar):** Actualiza tu rama local con los cambios más recientes que están en GitHub. Internamente ejecuta dos pasos seguidos:
+  1. `git fetch`: descarga los cambios nuevos del repositorio remoto sin modificar tus archivos locales.
+  2. `git merge`: fusiona esos cambios descargados en tu rama activa.
+
+> **En resumen:** Usa `git pull` para traer a tu computadora lo que otros subieron a GitHub, y `git merge` (o un Pull Request) para juntar el trabajo de dos ramas distintas.
+
+## Ejemplo práctico: Luis y Pedro colaborando en `main.tex`
+
+Imagina que **Luis** y **Pedro** van a resolver distintos ejercicios de la lista en el mismo archivo `main.tex` sin estorbarse entre ellos:
+
+1. **Cada quien trabaja en su propia rama:**
+   - **Luis** crea su rama `luis` desde `main` y resuelve el **Ejercicio 1** en `main.tex`. Hace su commit y sube su rama a GitHub (`git push -u origin luis`).
+   - **Pedro** crea su rama `pedro` desde `main` y resuelve el **Ejercicio 2** en `main.tex`. Hace su commit y sube su rama a GitHub (`git push -u origin pedro`).
+
+2. **Integración al `main` (el primer cambio):**
+   - **Luis** abre un Pull Request en GitHub de `luis` hacia `main`. El propietario lo revisa y lo fusiona (**Merge**).
+   - Ahora `main` en GitHub tiene el **Ejercicio 1**, pero la rama `pedro` todavía no lo tiene.
+
+3. **Pedro actualiza su trabajo antes de integrar (uso de `pull` y `merge`):**
+   - Para asegurarse de que su solución convive bien con lo que ya hizo Luis, **Pedro** actualiza su copia local de `main` y trae esos cambios a su rama:
+     ```powershell
+     git switch main
+     git pull origin main      # Descarga el Ejercicio 1 que ya está en main
+     git switch pedro
+     git merge main            # Fusiona el Ejercicio 1 dentro de la rama pedro
+     ```
+   - Ahora el archivo `main.tex` en la rama `pedro` tiene **ambos ejercicios** (el 1 de Luis y el 2 de Pedro). Si ambos editaron la misma línea, Git avisará para resolver el conflicto antes de continuar.
+
+4. **Integración final al `main`:**
+   - **Pedro** sube su rama actualizada (`git push`) y crea su Pull Request de `pedro` hacia `main`.
+   - El propietario revisa y aprueba el Pull Request (**Merge**). ¡Listo! `main` contiene el trabajo completo de ambos.
+
 ## 1. Programas necesarios
 
 Instala estos programas antes de empezar:
