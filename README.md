@@ -2,7 +2,9 @@
 
 Este proyecto contiene el documento `main.tex`. Puedes editarlo con Visual Studio Code (VS Code) y generar un PDF usando LaTeX Workshop.
 
-## Conceptos básicos: `git merge` vs `git pull`
+## 6. Guía rápida y ejemplos prácticos de Git
+
+### Conceptos básicos: `git merge` vs `git pull`
 
 Para entender cómo se mueven los cambios entre ramas y GitHub, conviene distinguir estos dos comandos:
 
@@ -13,7 +15,9 @@ Para entender cómo se mueven los cambios entre ramas y GitHub, conviene disting
 
 > **En resumen:** Usa `git pull` para traer a tu computadora lo que otros subieron a GitHub, y `git merge` (o un Pull Request) para juntar el trabajo de dos ramas distintas.
 
-## Ejemplo práctico: Luis y Pedro colaborando en `main.tex`
+---
+
+### Ejemplo 1: Luis y Pedro colaborando en `main.tex`
 
 Imagina que **Luis** y **Pedro** van a resolver distintos ejercicios de la lista en el mismo archivo `main.tex` sin estorbarse entre ellos:
 
@@ -38,6 +42,55 @@ Imagina que **Luis** y **Pedro** van a resolver distintos ejercicios de la lista
 4. **Integración final al `main`:**
    - **Pedro** sube su rama actualizada (`git push`) y crea su Pull Request de `pedro` hacia `main`.
    - El propietario revisa y aprueba el Pull Request (**Merge**). ¡Listo! `main` contiene el trabajo completo de ambos.
+
+---
+
+### Ejemplo 2: Control sobre tu propia rama (regresar a una "fotografía" anterior)
+
+Cada `commit` funciona como una fotografía del proyecto en un momento exacto. Si te equivocas en tu rama (por ejemplo, borras una sección por error o el documento deja de compilar), puedes volver atrás según lo que necesites:
+
+#### Caso A: Aún NO has hecho `commit` (descartar cambios recientes)
+
+Imagina que **Luis** está en su rama `luis`, modifica `main.tex` y rompe el código LaTeX, pero todavía no guarda un commit:
+
+- **Desde VS Code:** En **Control de código fuente**, pasa el cursor sobre `main.tex` y pulsa el icono de flecha curva (**Descartar cambios**).
+- **Desde la consola:**
+  ```powershell
+  git restore main.tex
+  ```
+  Esto devuelve `main.tex` exactamente al estado de su último commit.
+
+#### Caso B: Ya hiciste `commit` del error (volver a una fotografía pasada)
+
+Imagina que **Luis** hizo un commit llamado `"Agrega demostración"`, pero luego nota que la demostración está mal y quiere regresar al commit anterior (`"Completa ejercicio 1"`):
+
+1. **Revisa el historial de fotografías (commits):**
+
+   ```powershell
+   git log --oneline
+   ```
+
+   Verás una lista con los códigos cortos (hash) de cada commit, de más reciente a más antiguo:
+
+   ```text
+   a1b2c3d (HEAD -> luis) Agrega demostración
+   9f8e7d6 Completa ejercicio 1
+   ```
+
+2. **Elige cómo regresar (seguro vs. borrado):**
+   - **Opción 1: Crear un commit nuevo que deshaga el error (Recomendada si ya hiciste `push`):**
+
+     ```powershell
+     git revert a1b2c3d
+     ```
+
+     Git crea una nueva fotografía que anula los cambios de `a1b2c3d` sin borrar el historial. Luego solo subes con `git push`.
+
+   - **Opción 2: Mover tu rama literalmente al commit anterior (Solo si aún NO haces `push`):**
+     ```powershell
+     git reset --hard 9f8e7d6
+     ```
+     > **Advertencia:** `--hard` borra permanentemente los cambios hechos después de `9f8e7d6` y reescribe el historial. Úsalo únicamente en tu rama local antes de subirla a GitHub.
 
 ## 1. Programas necesarios
 
