@@ -2,7 +2,7 @@
 
 Este proyecto contiene el documento `main.tex`. Puedes editarlo con Visual Studio Code (VS Code) y generar un PDF usando LaTeX Workshop.
 
-## 6. Guía rápida y ejemplos prácticos de Git
+## Guía rápida y ejemplos prácticos de Git
 
 ### Conceptos básicos: `git merge` vs `git pull`
 
