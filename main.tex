@@ -61,54 +61,136 @@
 
 \begin{document}
 
-\input{assets/modules/portada.tex}
+\IfFileExists{assets/modules/portada.tex}{\input{assets/modules/portada.tex}}{
+    \begin{center}{
+            \Large\bfseries Lista 2 de ejercicios: Cinemática directa}\\[4pt]Autómatas Industriales\\30 de noviembre de 2026
+    \end{center}
+}
 
 \tableofcontents
 
 \newpage
 
-% Convención de notación
-\begin{tcolorbox}[colback=boxbg, colframe=color_ipn, title=\textbf{Notación utilizada en el documento}]
-    Para mantener las expresiones compactas y legibles, a lo largo de este documento se adopta la notación estándar en robótica:
-    \begin{itemize}[noitemsep]
-        \item $c_\alpha = \cos(\alpha)$ y $s_\alpha = \sin(\alpha)$ para cualquier ángulo $\alpha$ (y análogamente $c_x = \cos\theta_x$, $s_x = \sin\theta_x$, etc.).
-        \item $v_\alpha = 1 - \cos(\alpha)$ es el verseno de $\alpha$. La misma notación se usa para ángulos compuestos y dobles, por ejemplo, $c_{\alpha+\beta}$, $s_{\alpha+\beta}$, $c_{2\alpha}$ y $v_{2\alpha}$.
-        \item $R_{x,\theta}$, $R_{y,\theta}$ y $R_{z,\theta}$ representan las matrices de rotación elementales alrededor de los ejes $x$, $y$ y $z$, respectivamente:
-              \[
-                  R_{x,\theta} = \begin{bmatrix} 1 & 0 & 0 \\ 0 & c_\theta & -s_\theta \\ 0 & s_\theta & c_\theta \end{bmatrix}, \quad
-                  R_{y,\theta} = \begin{bmatrix} c_\theta & 0 & s_\theta \\ 0 & 1 & 0 \\ -s_\theta & 0 & c_\theta \end{bmatrix}, \quad
-                  R_{z,\theta} = \begin{bmatrix} c_\theta & -s_\theta & 0 \\ s_\theta & c_\theta & 0 \\ 0 & 0 & 1 \end{bmatrix}.
-              \]
-        \item \textbf{Regla de composición:} una rotación respecto a un eje del \emph{marco inercial (fijo)} se \textbf{premultiplica} (por la izquierda); una rotación respecto a un eje del \emph{marco actual (móvil)} se \textbf{postmultiplica} (por la derecha).
-        \item Los scripts incluidos están escritos para MATLAB y PYTHON utilizando la \emph{Robotics Toolbox} (RTB) de Peter Corke.
-    \end{itemize}
+\begin{tcolorbox}[colback=boxbg,colframe=color_ipn,title={Notación utilizada}]
+    Se empleará la convención de Denavit--Hartenberg (DH), con parámetros $a_i$, $\alpha_i$, $d_i$ y $\theta_i$. Las juntas revolutas se indican con R y las prismáticas con P.
 \end{tcolorbox}
 
-\section{Ejercicio 1}
-\subsection{a}
-\subsection{b}
-\subsection{c}
-\subsection{d}
-\subsection{e}
-\subsection{f}
-\subsection{g}
+\section{Cinemática directa mediante Denavit--Hartenberg}
+\begin{enunciado}{1}
+    Obtenga la cinemática directa, utilizando la metodología de Denavit--Hartenberg, del siguiente conjunto de robots (proponga nombres, $l_i$, $d_i$, etc., para las constantes donde lo amerite). Puede usar software auxiliar incluyendo el procedimiento y anexando los códigos utilizados.
+\end{enunciado}
 
-\section{Ejercicio 2}
-\subsection{a}
-\subsection{b}
-\subsection{c}
-\subsection{d}
-\subsection{e}
-\subsection{f}
-\subsection{g}
+\subsection{a) Robot RRR}
+\importarfigura{assets/imgs/figures/figura_1.png}{Figura 1: Robot RRR.}
+\subsubsection*{Asignación de marcos y parámetros DH}
+% Completar tabla DH y justificar la asignación de ejes.
+\subsubsection*{Transformaciones homogéneas y cinemática directa}
+% Desarrollar A_i y T_0^n.
+\importarcodigos{1a}{Código de cinemática directa: Robot RRR.}
 
-\section{Ejercicio 3}
-\subsection{a}
-\subsection{b}
-\subsection{c}
-\subsection{d}
-\subsection{e}
-\subsection{f}
-\subsection{g}
+\subsection{b) Robot cartesiano}
+\importarfigura{assets/imgs/figures/figura_2.png}{Figura 2: Robot cartesiano.}
+\subsubsection*{Asignación de marcos y parámetros DH}
+% Completar tabla DH y justificar la asignación de ejes.
+\subsubsection*{Transformaciones homogéneas y cinemática directa}
+% Desarrollar A_i y T_0^n.
+\importarcodigos{1b}{Código de cinemática directa: Robot cartesiano.}
+
+\subsection{c) Robot RP}
+\importarfigura{assets/imgs/figures/figura_3.png}{Figura 3: Robot RP.}
+\subsubsection*{Asignación de marcos y parámetros DH}
+% Completar tabla DH y justificar la asignación de ejes.
+\subsubsection*{Transformaciones homogéneas y cinemática directa}
+% Desarrollar A_i y T_0^n.
+\importarcodigos{1c}{Código de cinemática directa: Robot RP.}
+
+\subsection{d) Robot RPR}
+\importarfigura{assets/imgs/figures/figura_4.png}{Figura 4: Robot RPR.}
+\subsubsection*{Asignación de marcos y parámetros DH}
+% Completar tabla DH y justificar la asignación de ejes.
+\subsubsection*{Transformaciones homogéneas y cinemática directa}
+% Desarrollar A_i y T_0^n.
+\importarcodigos{1d}{Código de cinemática directa: Robot RPR.}
+
+\subsection{e) Robot RRR sin hombro}
+\importarfigura{assets/imgs/figures/figura_5.png}{Figura 5: Robot RRR sin hombro.}
+\subsubsection*{Asignación de marcos y parámetros DH}
+% Completar tabla DH y justificar la asignación de ejes.
+\subsubsection*{Transformaciones homogéneas y cinemática directa}
+% Desarrollar A_i y T_0^n.
+\importarcodigos{1e}{Código de cinemática directa: Robot RRR sin hombro.}
+
+\subsection{f) Manipulador RRR con junta esférica}
+\importarfigura{assets/imgs/figures/figura_6.png}{Figura 6: Manipulador RRR con junta esférica.}
+\subsubsection*{Asignación de marcos y parámetros DH}
+% Completar tabla DH y justificar la asignación de ejes.
+\subsubsection*{Transformaciones homogéneas y cinemática directa}
+% Desarrollar A_i y T_0^n.
+\importarcodigos{1f}{Código de cinemática directa: Manipulador RRR con junta esférica.}
+
+\subsection{g) Manipulador RRR con junta esférica}
+\importarfigura{assets/imgs/figures/figura_7.png}{Figura 7: Manipulador RRR con junta esférica.}
+\subsubsection*{Asignación de marcos y parámetros DH}
+% Completar tabla DH y justificar la asignación de ejes.
+\subsubsection*{Transformaciones homogéneas y cinemática directa}
+% Desarrollar A_i y T_0^n.
+\importarcodigos{1g}{Código de cinemática directa: Manipulador RRR con junta esférica.}
+
+\subsection{h) Manipulador PUMA}
+\importarfigura{assets/imgs/figures/figura_8.png}{Figura 8: Manipulador PUMA.}
+\subsubsection*{Asignación de marcos y parámetros DH}
+% Completar tabla DH y justificar la asignación de ejes.
+\subsubsection*{Transformaciones homogéneas y cinemática directa}
+% Desarrollar A_i y T_0^n.
+\importarcodigos{1h}{Código de cinemática directa: Manipulador PUMA.}
+
+\subsection{i) Manipulador GMF S-400}
+\importarfigura{assets/imgs/figures/figura_9.png}{Figura 9: Manipulador GMF S-400.}
+\subsubsection*{Asignación de marcos y parámetros DH}
+% Completar tabla DH y justificar la asignación de ejes.
+\subsubsection*{Transformaciones homogéneas y cinemática directa}
+% Desarrollar A_i y T_0^n.
+\importarcodigos{1i}{Código de cinemática directa: Manipulador GMF S-400.}
+
+\section{Interpolación polinomial y animación}
+\begin{enunciado}{2}
+    Para los ejercicios anteriores, proponga valores numéricos y genere:
+    \begin{enumerate}[label=\alph*)]
+        \item Una cinemática directa para una secuencia de valores de junta admisibles generados por interpolación polinomial.
+        \item Implemente una graficación para una configuración especial, así como de la animación definida en el inciso a) mediante la toolbox de Peter Corke.
+    \end{enumerate}
+\end{enunciado}
+
+\subsection*{Trayectorias articulares}\subsection*{Validación y animación}\importarcodigos{2}{Interpolación y animación.}
+
+\section{Robot Yaskawa AR1440}
+\begin{enunciado}{3}
+    Considere el robot Yaskawa AR1440 de 6 grados de libertad que se muestra en la figura.
+    \begin{enumerate}[label=\alph*)]
+        \item Proponga los sistemas de coordenadas que respeten la convención de Denavit--Hartenberg (DH) y, siguiendo el procedimiento correspondiente, obtenga la tabla de parámetros de DH, indique cada transformación homogénea por junta y proporcione la matriz de transformación que vincule el marco del efector final con el inercial. Use la información complementaria de los manuales y videos de operación libres.
+        \item Valide la respectiva transformación usando los comandos de cinemática directa de la toolbox de Peter Corke (proporcione la evidencia correspondiente).
+    \end{enumerate}
+\end{enunciado}
+
+\importarfigura{assets/imgs/figures/figura_10.png}{Figura 10: Robot Yaskawa AR1440 (vista exterior).}\subsection*{Tabla DH y transformaciones}\subsection*{Validación en Robotics Toolbox}\importarcodigos{3}{Validación del Yaskawa AR1440.}
+
+\section{Robot Fanuc R-2000IB 210F}
+\begin{enunciado}{4}
+    Considere el Fanuc R-2000IB 210F de 6 grados de libertad que se muestra en la figura.
+    \begin{enumerate}[label=\alph*)]
+        \item Proponga los sistemas de coordenadas que respeten la convención de Denavit--Hartenberg (DH) y, siguiendo el procedimiento correspondiente, obtenga la tabla de parámetros de DH, indique cada transformación homogénea por junta y proporcione la matriz de transformación que vincule el marco del efector final con el inercial.
+        \item Valide la respectiva transformación usando los comandos de cinemática directa de la toolbox de Peter Corke (proporcione la evidencia correspondiente).
+    \end{enumerate}
+\end{enunciado}
+
+\importarfigura{assets/imgs/figures/figura_11.png}{Figura 11: Robot Fanuc R-2000IB 210F (vista exterior).}\subsection*{Tabla DH y transformaciones}\subsection*{Validación en Robotics Toolbox}\importarcodigos{4}{Validación del Fanuc R-2000IB 210F.}
+
+\section{Propuesta de proyecto}
+\begin{enunciado}{5}
+    Para la propuesta de proyecto, indique la estructura y la cinemática directa desarrollada para el sistema preliminar.
+\end{enunciado}
+
+\subsection*{Estructura del sistema preliminar}
+\subsection*{Modelo de cinemática directa}
 
 \end{document}
