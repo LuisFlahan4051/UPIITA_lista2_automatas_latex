@@ -63,8 +63,6 @@
 
 \input{assets/modules/portada.tex}
 
-\tableofcontents
-
 \newpage
 
 % Convención de notación
@@ -88,30 +86,6 @@
 % EJERCICIO 1
 % ====================================================================
 \section{Invariancia del producto punto bajo rotaciones}
-\begin{enunciado}{1}
-    Usando el hecho que para dos vectores $v_1, v_2$, el producto punto está definido por $v_1 \cdot v_2 = v_1^T v_2$, muestre que el producto punto de dos vectores no depende de la elección de los marcos coordenados sobre los cuales están definidos. Proponga un ejemplo numérico que lo ilustre (use la toolbox para ilustrar el concepto).
-\end{enunciado}
-
-\subsection*{Demostración}
-\begin{justify}
-    Sean $\{0\}$ y $\{1\}$ dos marcos coordenados ortonormales con el mismo origen, cuya orientación relativa está descrita por la matriz de rotación $R_1^0 \in \SO(3)$. Debido a que $R_1^0$ es ortogonal, satisface $(R_1^0)^T R_1^0 = I$.
-
-    Sean $v_1^1, v_2^1 \in \R^3$ las coordenadas de dos vectores físicos cualesquiera expresados en el marco $\{1\}$.
-
-    Sus coordenadas expresadas en el marco $\{0\}$ están dadas por:
-\end{justify}
-\[
-    v_1^0 = R_1^0 v_1^1, \qquad v_2^0 = R_1^0 v_2^1.
-\]
-Calculando el producto punto en el marco $\{0\}$ y aplicando la propiedad $(AB)^T = B^T A^T$:
-\begin{align*}
-    v_1^0 \cdot v_2^0 & = (v_1^0)^T v_2^0                      \\
-                      & = (R_1^0 v_1^1)^T (R_1^0 v_2^1)        \\
-                      & = (v_1^1)^T (R_1^0)^T R_1^0 v_2^1      \\
-                      & = (v_1^1)^T I \, v_2^1                 \\
-                      & = (v_1^1)^T v_2^1 = v_1^1 \cdot v_2^1.
-\end{align*}
-Por lo tanto, el producto punto es invariante ante cambios de marco coordenado ortonormal. \hfill $\blacksquare$
 
 \medskip
 \subsection*{Ejemplo numérico}

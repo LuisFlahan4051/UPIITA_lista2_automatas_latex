@@ -55,51 +55,135 @@ Git guarda quién realizó cada cambio. Esta configuración se hace una sola vez
 
 Esto configura la identidad de los cambios; no inicia sesión ni concede acceso al repositorio. Para un repositorio privado, también necesitarás autorización de su responsable.
 
-## 5. Traer cambios antes de trabajar
+## 5. Flujo de trabajo para contribuyentes
 
-Antes de editar, abre la carpeta clonada en VS Code y actualiza tu copia:
+Cada contribuyente debe trabajar en su propia rama y no hacer commits directamente en `main`. Así, el propietario puede revisar los cambios antes de integrarlos.
 
-1. Selecciona **Control de código fuente** en la barra lateral.
-2. Abre el menú `...` y selecciona **Pull** (o **Pull from...** y la rama principal, normalmente `main`).
-3. También puedes pulsar el botón **Sincronizar cambios** si aparece. Si VS Code pregunta si quieres descargar y luego subir cambios, confirma la descarga cuando todavía no tengas cambios locales que subir.
+### Opción A: trabajar desde VS Code
 
-La primera descarga se hizo con **Git: Clone**. En adelante, **Pull** trae los cambios que otras personas ya subieron al repositorio.
+#### Crear una rama desde `main`
+
+1. Abre **Control de código fuente** y confirma que no tengas cambios sin guardar o sin commit.
+2. Cambia a la rama `main`: haz clic en el nombre de la rama en la esquina inferior izquierda y selecciona `main`. Si no aparece, usa `Ctrl+Shift+P` → **Git: Checkout to...** → `main`.
+3. Trae la versión más reciente de `main`: abre `...` en **Control de código fuente** y selecciona **Pull**.
+4. Vuelve a hacer clic en el nombre de la rama y selecciona **Create new branch...**.
+5. Escribe un nombre descriptivo, por ejemplo `ejercicio-1-ana` o `correccion-notacion`. Esta rama se crea a partir de la rama actual (`main`).
+
+#### Editar, hacer commits y subir la rama
+
+1. Edita `main.tex`, guarda con `Ctrl+S` y compílalo (consulta [Editar y compilar](#6-editar-y-compilar-el-documento)).
+2. En **Control de código fuente**, revisa los archivos modificados y sus diferencias.
+3. Pulsa `+` junto a los archivos que quieras incluir (o el `+` junto a **Cambios** para preparar todos).
+4. Escribe un mensaje breve, por ejemplo `Completa ejercicio 1`, y pulsa **Commit** (marca de verificación). Un commit guarda un conjunto de cambios en el historial local.
+5. Puedes repetir los pasos anteriores para hacer varios commits en la misma rama.
+6. Para subir la rama por primera vez, selecciona **Publish Branch** si aparece. En otras versiones, abre `...` y selecciona **Push**. Autoriza VS Code si lo solicita.
+7. Cuando termines, crea un **Pull Request** en GitHub desde tu rama hacia `main`. En el Pull Request describe qué cambiaste y solicita revisión al propietario. No integres tu rama directamente en `main`.
+
+Para posteriores cambios, vuelve a la misma rama, crea commits y usa **Push**. El Pull Request se actualizará con esos commits.
+
+### Opción B: trabajar desde la consola
+
+Abre **Terminal > Nuevo terminal** en VS Code. Los comandos siguientes asumen que la rama principal se llama `main` y que ya clonaste el repositorio.
+
+#### Crear una rama nueva desde `main`
+
+```powershell
+git switch main
+git pull origin main
+git switch -c ejercicio-1-ana
+```
+
+Usa un nombre único y descriptivo en lugar de `ejercicio-1-ana`. `git pull` actualiza tu rama local `main`; `git switch -c` crea y cambia a tu rama de trabajo.
+
+#### Guardar commits y subir la rama
+
+Después de editar `main.tex`, compílalo y revisa el resultado. Luego ejecuta:
+
+```powershell
+git status
+git add main.tex
+git commit -m "Completa ejercicio 1"
+git push -u origin ejercicio-1-ana
+```
+
+`git add` prepara el archivo, `git commit` guarda el cambio localmente y `git push` lo sube al repositorio. Para subir commits posteriores hechos en esa misma rama:
+
+```powershell
+git add main.tex
+git commit -m "Corrige solución del ejercicio 1"
+git push
+```
+
+Al terminar, crea un Pull Request en GitHub con `ejercicio-1-ana` como rama de origen y `main` como destino, y solicita la revisión del propietario.
 
 ## 6. Editar y compilar el documento
 
 1. Abre `main.tex` desde el explorador de archivos de VS Code.
 2. Edita el texto de los ejercicios y guarda con `Ctrl+S`.
-3. Para generar el PDF, usa el botón **Build LaTeX project** (icono de compilación) de LaTeX Workshop, o abre la paleta con `Ctrl+Shift+P` y ejecuta **LaTeX Workshop: Build LaTeX project**.
-4. Para abrir el PDF, ejecuta **LaTeX Workshop: View LaTeX PDF** desde la paleta de comandos.
+3. Para generar el PDF, usa **Build LaTeX project** (icono de compilación) de LaTeX Workshop, o abre la paleta con `Ctrl+Shift+P` y ejecuta **LaTeX Workshop: Build LaTeX project**.
+4. Para abrir el PDF, ejecuta **LaTeX Workshop: View LaTeX PDF** desde la paleta.
 
 El archivo de entrada es `main.tex`. LaTeX Workshop suele guardar el PDF y los archivos temporales de compilación en la misma carpeta. Los archivos temporales como `.log` están excluidos de Git.
 
-## 7. Guardar y compartir tus cambios desde VS Code
+## 7. Instrucciones para el propietario: revisar e integrar cambios
 
-Git distingue entre **guardar** un archivo y **compartir** un cambio: `Ctrl+S` solo lo guarda en tu computadora. Para compartirlo, crea un commit y súbelo:
+El propietario revisa cada Pull Request y decide cuándo integrarlo en `main`. Se recomienda hacerlo desde GitHub, donde quedan registradas la revisión y la conversación.
 
-1. Revisa y guarda los archivos que modificaste (`Ctrl+S`).
-2. Abre **Control de código fuente**. Revisa la lista de cambios y selecciona un archivo para inspeccionar sus diferencias.
-3. Pulsa `+` junto a los archivos que quieras incluir para **preparar** los cambios. Puedes usar el `+` de **Cambios** para preparar todos.
-4. Escribe un mensaje breve que describa el cambio, por ejemplo `Completa ejercicio 1`.
-5. Pulsa **Commit** (o el icono de marca de verificación).
-6. Pulsa **Sincronizar cambios** o abre `...` y selecciona **Push** para subir el commit.
-7. Si VS Code pide publicar una rama nueva, confirma solo si el equipo está trabajando en esa rama y sigue las instrucciones acordadas.
+### Opción recomendada: integrar el Pull Request en GitHub
 
-Un **commit** es un punto guardado en el historial local; **Push** lo comparte con el repositorio. Después de subir tus cambios, avisa al equipo si necesitan revisarlos o integrarlos.
+1. Abre el Pull Request y confirma que su rama de destino sea `main`.
+2. Revisa la descripción y los cambios. Comprueba que el documento compile; pide correcciones si hace falta.
+3. Si los cambios son adecuados y no hay conflictos, pulsa **Merge pull request** y confirma **Confirm merge**. Si el equipo utiliza otra estrategia de merge, sigue la acordada.
+4. Cuando la integración termine, puedes seleccionar **Delete branch** en GitHub para borrar la rama ya integrada.
+5. En tu computadora, actualiza tu copia local de `main` antes de seguir trabajando:
 
-### Si aparece un conflicto
+   ```powershell
+   git switch main
+   git pull origin main
+   ```
 
-Un conflicto significa que tú y otra persona modificaron la misma parte del documento. No descartes ni sobrescribas cambios a ciegas:
+### Alternativa: integrar desde VS Code
 
-1. Guarda una copia de tu trabajo si no estás seguro.
-2. En el archivo afectado, VS Code mostrará las secciones en conflicto y opciones como **Accept Current Change**, **Accept Incoming Change** y **Accept Both Changes**.
-3. Compara ambas versiones, conserva el contenido correcto y elimina los marcadores de conflicto (`<<<<<<<`, `=======`, `>>>>>>>`).
-4. Guarda el archivo, compílalo para verificarlo y luego prepara y confirma la resolución.
+Usa esta opción únicamente si tienes permiso para subir cambios a `main` y el equipo permite integrar sin Pull Request. Si `main` está protegida, usa el método de GitHub.
 
-Si no sabes qué versión conservar, consulta al equipo antes de continuar.
+1. Asegúrate de que no haya cambios locales pendientes. En **Control de código fuente**, selecciona `...` → **Fetch** para consultar las ramas remotas.
+2. Cambia a `main` desde el selector de ramas y selecciona **Pull** para actualizarla.
+3. Abre `Ctrl+Shift+P` → **Git: Merge Branch...** y selecciona la rama remota que quieres integrar, por ejemplo `origin/ejercicio-1-ana`.
+4. Revisa el resultado y compila `main.tex`.
+5. En **Control de código fuente**, confirma el merge si VS Code lo solicita; después usa **Push** para subir `main`.
 
-## Flujo recomendado
+### Alternativa: integrar desde la consola
 
-**Al empezar:** Pull → editar y guardar → compilar y revisar el PDF.  
-**Al terminar:** revisar cambios → preparar archivos → Commit → Push/Sincronizar.
+Ejecuta estos comandos desde la carpeta del proyecto. Sustituye el nombre de rama por el que se revisó:
+
+```powershell
+git status
+git fetch origin
+git switch main
+git pull --ff-only origin main
+git merge --no-ff origin/ejercicio-1-ana
+```
+
+Revisa y compila `main.tex`. Si todo está correcto, sube `main`:
+
+```powershell
+git push origin main
+```
+
+No uses este método si la rama principal está protegida o si el equipo exige Pull Requests; en ese caso, integra desde el Pull Request en GitHub.
+
+## 8. Si aparece un conflicto
+
+Un conflicto significa que se modificó la misma parte del documento de maneras incompatibles. No descartes ni sobrescribas cambios a ciegas:
+
+1. Guarda una copia del trabajo si no estás seguro de cómo resolverlo.
+2. En VS Code, abre el archivo afectado y compara las secciones marcadas. Las opciones **Accept Current Change**, **Accept Incoming Change** y **Accept Both Changes** eligen qué versión conservar; no selecciones una sin revisar el contenido.
+3. Conserva el contenido correcto, elimina los marcadores `<<<<<<<`, `=======` y `>>>>>>>`, y guarda.
+4. Compila el documento. Si estabas haciendo un merge desde la consola, ejecuta `git add main.tex` y `git commit` para completar la resolución. Luego sube los cambios con `git push`.
+
+Si no sabes qué versión conservar, consulta al propietario antes de continuar.
+
+## Flujo resumido
+
+- **Contribuyente:** actualizar `main` → crear rama propia → editar y compilar → hacer commits → subir la rama → abrir Pull Request.
+- **Propietario:** revisar Pull Request → integrar en `main` → avisar al equipo para que actualice su copia.
